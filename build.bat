@@ -1,11 +1,11 @@
 @echo off
 REM Streetlight Repair Desk - one-click build & run (Windows)
-REM Rebuild the tracked executable from Source_Code\main.cpp before running it.
+REM Build a fresh executable from Source_Code\main.cpp and its local headers.
 cd /d "%~dp0"
 
-set "OUTPUT=Source_Code\main.exe"
+set "OUTPUT=streetlight_app.exe"
 echo Building Streetlight Repair Desk...
-g++ -std=c++17 -O2 -Wall -Wextra Source_Code\main.cpp -o "%OUTPUT%"
+g++ -std=c++11 -O2 -Wall -Wextra -Wpedantic Source_Code\main.cpp -o "%OUTPUT%"
 
 if %errorlevel% neq 0 (
     echo.

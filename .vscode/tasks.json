@@ -6,23 +6,25 @@
       "type": "shell",
       "command": "g++",
       "args": [
-        "-std=c++17",
+        "-std=c++11",
         "-g",
         "-Wall",
         "-Wextra",
+        "-Wpedantic",
         "${workspaceFolder}/Source_Code/main.cpp",
         "-o",
         "${workspaceFolder}/streetlight_app"
       ],
       "windows": {
         "args": [
-          "-std=c++17",
+          "-std=c++11",
           "-g",
           "-Wall",
           "-Wextra",
+          "-Wpedantic",
           "${workspaceFolder}/Source_Code/main.cpp",
           "-o",
-          "${workspaceFolder}/Source_Code/main.exe"
+          "${workspaceFolder}/streetlight_app.exe"
         ]
       },
       "group": {

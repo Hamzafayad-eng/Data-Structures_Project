@@ -1,17 +1,15 @@
 # CS212 – Data Structures Course Project
 ## Project #77: Streetlight Repair Desk
 
-![C++17](https://img.shields.io/badge/C%2B%2B-17-blue) ![Manual Data Structures](https://img.shields.io/badge/Data%20Structures-Manual%20Implementation-green) ![Console App](https://img.shields.io/badge/Type-Console%20Application-lightgrey)
-
-An integrated, menu-driven C++ console application for managing streetlight poles and repair dispatch — implementing **Stack, Queue, Singly Linked List, Binary Search Tree (BST), and Bubble Sort 100% manually** (CS212 Labs 2–6 style, without `std::stack`, `std::queue`, `std::list`, `std::map`, or ready-made tree structures).
+A menu-driven C++ application for managing a streetlight inventory and its repair workflow. The project manually implements the required **Stack, Queue, Singly Linked List, Binary Search Tree (BST), and Bubble Sort** without `std::stack`, `std::queue`, `std::list`, `std::map`, or a ready-made tree.
 
 **Registered Practical Section:** CRN 7182  
 **Team ID:** Team 77
 
-### Team Members (CRN: 7182)
+### Team Members
 
-| # | Name | ID |
-|---|------|----|
+| # | Name | University ID |
+|---|------|---------------|
 | 1 | Mohamed Ahmed Abdelkhalek Gohary | `200038102` |
 | 2 | Yusuf Ahmed Muhammad Sayed | `200067726` |
 | 3 | Bilal Mahmoud Fahmy Mahmoud | `200069114` |
@@ -21,47 +19,61 @@ An integrated, menu-driven C++ console application for managing streetlight pole
 
 ---
 
-## 1. Data Structures Used
+## 1. Actual Data-Structure Design
 
-| Structure | Implementation | Index / Method | Purpose in the System |
-|-----------|----------------|-----|-----------------------|
-| **Stack** | `stackPole[100]`, `topIdx` | Array | Recent completed repairs (**LIFO**) + Undo / Reopen last repair |
-| **Queue** | `queuePole[100]`, `queueIssue[100]`, `frontIdx`, `rearIdx`, `queueCount` | Circular array | Broken lights awaiting technicians (**FIFO**); freed slots are reused by wrapping the indices |
-| **Singly Linked List** | `struct Node* head` | Dynamic nodes | Streetlight records (`id`, `street`, `status`); append, search, delete, traverse, and relink for sorting |
-| **Binary Search Tree** | `struct BSTNode* root`; each tree node stores `Node* record` | ID index | Search returns the pole record directly; `insertBST`, `searchBST`, `deleteBST`, and traversals. Operations are O(log n) when balanced and O(n) in the worst case. |
-| **Bubble Sort** | `sortListByStreet` | Linked-list relinking | Sort the Linked List alphabetically by street while preserving record addresses used by the BST |
+| Structure | Source file | Manual implementation | Project-specific role |
+|-----------|-------------|-----------------------|-----------------------|
+| **Stack** | `Source_Code/Stack.h` | Two arrays of capacity 100 plus `topIndex` | Stores completed repairs in **LIFO** order; supports `push`, `pop`, `peek`, `isEmpty`, `isFull`, `size`, display, synchronized removal, and Undo. |
+| **Queue** | `Source_Code/Queue.h` | Circular arrays of capacity 100 with `frontIndex`, `rearIndex`, and `itemCount` | Stores broken lights awaiting technicians in **FIFO** order; supports `enqueue`, `dequeue`, `front`, `getRear`, `isEmpty`, `isFull`, `size`, display, duplicate checks, and synchronized removal. |
+| **Singly Linked List** | `Source_Code/LinkedList.h` | Dynamic `ListNode` objects linked from `head` | Owns the inventory records (`id`, `street`, `status`); implements insertion, deletion, search, traversal/display, count, and Bubble Sort. |
+| **BST** | `Source_Code/BST.h` | Dynamic `BSTNode` objects linked from `root` | Indexes unique Pole IDs; implements recursive insertion, search, three-case deletion, count, and Inorder/Preorder/Postorder traversals. |
+| **Bubble Sort** | `Source_Code/LinkedList.h` | Adjacent-node comparisons with an early-exit `swapped` flag | Sorts inventory alphabetically by street name. Complete `Streetlight` values are swapped; the BST stores only IDs, so its index remains valid. |
+| **Record model** | `Source_Code/Streetlight.h` | `Streetlight` struct | Defines the shared Pole ID, street name, and Working/Broken status. |
 
-Updates are applied to the structures that hold or schedule each pole: adding a pole stores its record in the Linked List and its ID plus record pointer in the BST; deleting it removes it from the BST, list, and any waiting Queue entry. Reporting, repairing, and undoing a repair update the same inventory record and move the ID through the circular Queue and repair-history Stack. The Stack stores repair history, so a deleted pole may remain there until its history entry is handled. Bubble Sort re-links inventory nodes instead of swapping their contents, keeping BST record pointers valid.
+Adding a pole inserts its record into the Linked List and its unique ID into the BST. Updating or reporting a fault changes the same list record. Repairing moves an ID from the Queue to the Stack; Undo moves it back. Deleting a pole removes its ID/record from **all four structures**, including any queued fault and repair-history entries.
 
 ## 2. Menu Options
 
 | Choice | Action | Choice | Action |
 |--------|--------|--------|--------|
-| `1` | Add Pole | `8` | Repair Next (dequeue → push to Stack) |
-| `2` | Delete Pole (sync delete) | `9` | Show Queue & Stack |
-| `3` | Update Street | `10` | Undo Last Repair (pop → re-enqueue) |
-| `4` | Show Inventory | `11` | Sort by Street (Bubble Sort) |
-| `5` | Search Pole (BST) | `12` | System Status |
-| `6` | BST Traversals | `13` | Load Sample Data |
-| `7` | Report Broken (enqueue) | `0` | Exit |
+| `1` | Add New Pole | `8` | Repair Next Light: dequeue → push |
+| `2` | Delete Pole from all structures | `9` | View Queue front/rear and Stack top |
+| `3` | Update Street Name | `10` | Undo Last Repair: pop → re-enqueue |
+| `4` | Display/traverse Inventory | `11` | Bubble Sort Inventory by Street |
+| `5` | Search Pole using BST + record lookup | `12` | Display counts and empty/full states |
+| `6` | BST Inorder/Preorder/Postorder | `13` | Load four sample poles safely |
+| `7` | Report Broken Light: enqueue | `0` | Exit safely |
 
-## 3. Project Layout
+Two integrated scenarios beyond CRUD are **FIFO technician dispatch followed by LIFO repair history** and **Undo/Reopen**, which moves the latest Stack repair back to the FIFO Queue while preventing duplicates and handling full capacity.
+
+## 3. Labs and R1–R10 Coverage
+
+| Requirement | Where it is satisfied |
+|-------------|------------------------|
+| **R1 – Language and originality** | Standard C++11; all assessed structures and Bubble Sort are handwritten in `Source_Code/`. |
+| **R2 – Stack (Lab 2)** | `Stack.h`: `push`, `pop`, `peek`, `isEmpty`, `isFull`, `size`, top-to-bottom display; meaningful repair-history/Undo workflow. |
+| **R3 – Queue (Lab 3)** | `Queue.h`: `enqueue`, `dequeue`, `front`/peek, `getRear`, `isEmpty`, `isFull`, `size`; meaningful FIFO dispatch workflow with circular slot reuse. |
+| **R4 – Linked List (Lab 5)** | `LinkedList.h`: insertion, deletion, search, traversal/display, count, and sorting of application records. Lab 4 pointer concepts are used by the dynamic nodes. |
+| **R5 – BST (Lab 6)** | `BST.h`: unique-key insertion with duplicate handling, recursive search, leaf/one-child/two-child deletion, Inorder, Preorder, and Postorder. |
+| **R6 – Searching/sorting** | Recursive BST search by ID and adjacent-swap Bubble Sort by street; selection and complexity are explained below and in the report. |
+| **R7 – Usable application** | Repeatable formatted menu, add/delete/update/search/display, current sizes and empty states, and safe Exit. |
+| **R8 – Validation** | Non-numeric input recovery, invalid choices, positive/unique/missing ID checks, empty and one-element states, duplicate Queue prevention, and 100-item Stack/Queue limits. |
+| **R9 – Integrated behavior** | One Pole ID moves through List + BST + Queue + Stack; modifications and deletion keep every structure synchronized. |
+| **R10 – Testing and analysis** | `Tests/` contains normal, invalid, empty, boundary, integration, capacity, and wraparound evidence; Big-O and limitations appear below and in the report. |
+
+## 4. Project Layout
 
 ```text
-Data-Structures_Project/
+Streetlight_Repair/
 ├── README.md
-├── Makefile
-├── build.bat                 ← Windows: rebuild Source_Code/main.exe from source & run
-├── build.sh                  ← Linux/macOS: one-click build & run
-├── .gitignore
-├── .vscode/                  ← VS Code Run button config
-│   ├── tasks.json            ← Windows builds Source_Code/main.exe; Linux builds streetlight_app
-│   ├── launch.json           ← Run/Debug config (F5 / Ctrl+F5)
-│   ├── c_cpp_properties.json ← IntelliSense (C++17)
-│   └── settings.json         ← C/C++ Runner settings (optional)
+├── build.bat
 ├── Source_Code/
-│   ├── main.cpp
-│   └── main.exe                 ← Windows build output (regenerated from main.cpp)
+│   ├── Streetlight.h
+│   ├── Stack.h
+│   ├── Queue.h
+│   ├── LinkedList.h
+│   ├── BST.h
+│   └── main.cpp
 ├── Report/
 │   └── CS212_Project_77_Streetlight_Repair_Desk_Report.docx
 ├── Screenshots/
@@ -80,111 +92,62 @@ Data-Structures_Project/
     └── sample_demo_input.txt
 ```
 
-## 4. How to Compile and Run
+## 5. Compile and Run
 
-### Using `g++` (Linux / macOS / Windows MinGW)
+Only a standard C++ compiler is required; there are no external dependencies.
+
+### Linux / macOS / Windows with MinGW
+
+From the repository root:
 
 ```bash
-g++ -std=c++17 Source_Code/main.cpp -o streetlight_app
+g++ -std=c++11 -Wall -Wextra -Wpedantic Source_Code/main.cpp -o streetlight_app
 ./streetlight_app
 ```
 
-> On Windows Command Prompt / PowerShell, run `streetlight_app.exe`.
+On Windows CMD/PowerShell, run `streetlight_app.exe` after compiling with `-o streetlight_app.exe`.
 
-### Using `make`
+### Windows one-click build
 
-```bash
-make          # build
-make run      # build + run interactively
-make demo     # build + run the automated demo script
-make clean    # remove build artifacts
-```
+Double-click `build.bat`. It compiles `Source_Code/main.cpp` together with its local headers and runs the resulting executable. If compilation fails, install MinGW-w64 and ensure `g++` is available in `PATH`.
 
-### Using VS Code (Run button ▶ / F5)
-
-The repo ships with a ready-made `.vscode/` config, so the Run button works out of the box:
-
-1. **Install prerequisites (once):**
-   - Extension **C/C++** (Microsoft) — and optionally **C/C++ Runner**
-   - A C++ compiler: on Windows install **MinGW-w64** and add its `bin` folder to `PATH`
-   - Verify in the VS Code integrated terminal (`Ctrl + \``): `g++ --version`
-2. **Open the folder, not just the file:** `File > Open Folder` → select `Data-Structures_Project`
-3. **Press the Run button:** open the **Run and Debug** panel (left sidebar ▶) and click ▶, or press `F5` (Debug) / `Ctrl+F5` (Run without Debug — best for this menu app).
-   - `tasks.json` builds `Source_Code/main.exe` on Windows and `streetlight_app` on Linux/macOS, then `launch.json` runs the matching output. Windows Run/Debug rebuilds the tracked `.exe` from `Source_Code/main.cpp`.
-4. **Get a standalone executable:** on Windows, double-click **`build.bat`** to rebuild and run `Source_Code/main.exe` from the current source. On Linux/macOS, run `./build.sh` to build and run `streetlight_app`. A source change does not update an executable until a build is run.
-
-> **Troubleshooting**
-> | Symptom | Fix |
-> |---|---|
-> | `g++ is not recognized` | MinGW not in `PATH` — add its `bin` folder to PATH and restart VS Code |
-> | `launch.json` / Run button missing | Open the **folder** (`File > Open Folder`), not a single file |
-> | `program not found` / `.exe` missing | Run the `build` task first (`Terminal > Run Build Task`) or press `F5` (it builds automatically via `preLaunchTask`) |
-> | IntelliSense red squiggles but it compiles | Check `g++ --version` works; `.vscode/c_cpp_properties.json` uses `g++` from `PATH` — if your MinGW is elsewhere, set `compilerPath` to its full path (e.g. `C:/MinGW/bin/g++.exe`) |
-
-### Using another IDE (Code::Blocks / Dev-C++ / Visual Studio / CLion)
-
-1. Open `Source_Code/main.cpp` in a C++ Console Application project.
-2. Click **Build and Run**.
-
-### Automated Demo Script
-
-To reproduce the tested end-to-end workflow automatically:
+### Reproduce the short end-to-end demo
 
 ```bash
 ./streetlight_app < Tests/sample_demo_input.txt
-# or
-make demo
 ```
 
-## 5. Screenshots
+The demo loads sample data, displays records and traversals, searches and updates a pole, reports a fault, repairs the oldest queued pole, undoes the repair, sorts the inventory, deletes a queued pole, and prints final structure sizes.
 
-### Code Screenshots
+## 6. Complexity of the Actual Implementation
 
-| Linked List | BST |
-|-------------|-----|
-| ![Linked List](Screenshots/code_01_linked_list.png) | ![BST](Screenshots/code_02_bst.png) |
+Let `n` be the number of poles, `q` the Queue size, `s` the Stack size, and `h` the BST height.
 
-| Queue | Stack |
-|-------|-------|
-| ![Queue](Screenshots/code_03a_queue.png) | ![Stack](Screenshots/code_03b_stack.png) |
+| Operation | Time |
+|-----------|------|
+| Stack `push`, `pop`, `peek`, `size`, empty/full checks | `O(1)` |
+| Stack synchronized `remove` | `O(s)` |
+| Queue `enqueue`, `dequeue`, `front`, `getRear`, `size`, empty/full checks | `O(1)` |
+| Queue `contains` and synchronized `remove` | `O(q)` |
+| Linked List append/search/delete/traversal | `O(n)` worst case |
+| BST insert/search/delete | `O(h)`: `O(log n)` when balanced, `O(n)` in a skewed tree |
+| BST traversals | `O(n)` |
+| Menu search/display after a BST match | `O(h + n)`, because the BST finds the ID and the list supplies the full record |
+| Bubble Sort by street | `O(n²)` comparisons; `O(1)` auxiliary space |
 
-| Bubble Sort |
-|-------------|
-| ![Bubble Sort](Screenshots/code_04_bubble_sort.png) |
+The Linked List and BST together use `O(n)` dynamic nodes; Stack and Queue storage is fixed at 100 entries each.
 
-### Execution Screenshots
+## 7. Tests, Screenshots, and Report
 
-| Menu & Inventory | BST Lookup & Traversals |
-|------------------|-------------------------|
-| ![Menu and Inventory](Screenshots/exec_01_menu_and_inventory.png) | ![BST Lookup and Traversals](Screenshots/exec_02_bst_lookup_traversals.png) |
+- [Detailed test matrix and actual results](Tests/test_cases_documentation.md)
+- [Reproducible demo input](Tests/sample_demo_input.txt)
+- [Full project report](Report/CS212_Project_77_Streetlight_Repair_Desk_Report.docx)
+- Labeled code and execution evidence is in [`Screenshots/`](Screenshots/).
 
-| Queue / Stack / Undo | Validation & Edge Cases |
-|----------------------|-------------------------|
-| ![Queue Stack Undo](Screenshots/exec_03_integrated_queue_stack_undo.png) | ![Validation](Screenshots/exec_04_validation_edge_cases.png) |
+The final verification includes direct data-structure checks, scripted application workflows, full-capacity tests, circular Queue wraparound, and builds with warnings treated as errors plus AddressSanitizer/UndefinedBehaviorSanitizer.
 
-| Sorting & Sync Delete |
-|-----------------------|
-| ![Sorting and Sync Delete](Screenshots/exec_05_sorting_and_sync_delete.png) |
+## 8. Realistic Limitations
 
-## 6. Tests
-
-Test matrix, scenarios, results, complexity notes, and known limits: [`Tests/test_cases_documentation.md`](Tests/test_cases_documentation.md)
-
-| Test | Category | Result |
-|------|----------|--------|
-| TC-01 | Normal CRUD (load sample data + inventory) | ✅ PASS |
-| TC-02 | BST lookup & 3 traversals | ✅ PASS |
-| TC-03 | Empty structures (safe, no crash) | ✅ PASS |
-| TC-04 | Boundary & single item | ✅ PASS |
-| TC-05 | Invalid & duplicate data (`abc`, `99`, `-5`, `999`) | ✅ PASS |
-| TC-06 | Integration: Repair dispatch (FIFO → LIFO) | ✅ PASS |
-| TC-07 | Integration: Undo repair | ✅ PASS |
-| TC-08 | Integration: Sync delete (List + BST + Queue) | ✅ PASS |
-| TC-09 | Sorting (Bubble Sort by street) | ✅ PASS |
-| TC-10 | Stack and Queue full-capacity handling | ✅ PASS |
-| TC-11 | Undo with duplicate or deleted pole; EOF handling | ✅ PASS |
-| TC-12 | Circular Queue wraparound and slot reuse | ✅ PASS |
-
-## 7. Report
-
-The full project report is available at: [`Report/CS212_Project_77_Streetlight_Repair_Desk_Report.docx`](Report/CS212_Project_77_Streetlight_Repair_Desk_Report.docx)
+1. The BST is not self-balancing; sorted insertion can produce a chain and `O(n)` operations.
+2. Stack and Queue each hold at most 100 entries. The Queue reuses freed slots circularly, but its total capacity remains fixed.
+3. Records are kept in memory only and are not persisted after Exit.
