@@ -3,7 +3,6 @@
 
 #include <iostream>
 
-// Binary Search Tree (Lab 6 style) for unique Pole ID indexing
 struct BSTNode {
     int data;
     BSTNode* left;
@@ -52,7 +51,6 @@ private:
         } else if (val > node->data) {
             node->right = deleteHelper(node->right, val);
         } else {
-            // Case 1 & 2: Node has 0 or 1 child
             if (node->left == NULL) {
                 BSTNode* temp = node->right;
                 delete node;
@@ -62,7 +60,6 @@ private:
                 delete node;
                 return temp;
             }
-            // Case 3: Node has 2 children -> replace with inorder successor
             BSTNode* temp = findMin(node->right);
             node->data = temp->data;
             node->right = deleteHelper(node->right, temp->data);

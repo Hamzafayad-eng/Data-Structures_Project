@@ -23,7 +23,6 @@ int readInt() {
 string readString() {
     string s;
     getline(cin >> ws, s);
-    if (s.empty()) return "Unknown";
     return s;
 }
 
@@ -32,6 +31,19 @@ int main() {
     PoleBST bst;
     RepairQueue queue;
     RepairStack stack;
+
+    // Initial sample data
+    inventory.insert(105, "Main Boulevard", "Working");
+    bst.insert(105);
+
+    inventory.insert(102, "Campus Avenue", "Working");
+    bst.insert(102);
+
+    inventory.insert(108, "Tahrir Square", "Working");
+    bst.insert(108);
+
+    inventory.insert(101, "University Road", "Working");
+    bst.insert(101);
 
     int choice, id;
     string street, issue, tech;
@@ -52,7 +64,6 @@ int main() {
         cout << "10. Undo Last Repair (Pop -> Re-enqueue)\n";
         cout << "11. Sort Inventory by Street (Bubble Sort)\n";
         cout << "12. Display System Status\n";
-        cout << "13. Load Sample Data\n";
         cout << "0.  Exit\n";
         cout << "Enter your choice: ";
         choice = readInt();
@@ -85,7 +96,7 @@ int main() {
                     bst.remove(id);
                     queue.remove(id);
                     stack.remove(id);
-                    cout << "Pole #" << id << " deleted from system.\n";
+                    cout << "Pole #" << id << " deleted.\n";
                 }
                 break;
             }
@@ -93,15 +104,13 @@ int main() {
             case 3: {
                 cout << "Enter Pole ID to update: ";
                 id = readInt();
-                if (!bst.search(id)) {
+                Streetlight* pole = inventory.search(id);
+                if (pole == NULL) {
                     cout << "Pole not found!\n";
                 } else {
-                    Streetlight* pole = inventory.search(id);
-                    if (pole != NULL) {
-                        cout << "Enter New Street Name: ";
-                        pole->street = readString();
-                        cout << "Street updated successfully.\n";
-                    }
+                    cout << "Enter New Street Name: ";
+                    pole->street = readString();
+                    cout << "Street updated successfully.\n";
                 }
                 break;
             }
@@ -116,11 +125,9 @@ int main() {
                 id = readInt();
                 if (bst.search(id)) {
                     Streetlight* pole = inventory.search(id);
-                    if (pole != NULL) {
-                        cout << "Found in BST -> Pole #" << pole->id
-                             << " | Street: " << pole->street
-                             << " | Status: " << pole->status << "\n";
-                    }
+                    cout << "Found in BST -> Pole #" << pole->id 
+                         << " | Street: " << pole->street 
+                         << " | Status: " << pole->status << "\n";
                 } else {
                     cout << "Pole not found in BST.\n";
                 }
@@ -128,34 +135,28 @@ int main() {
             }
 
             case 6: {
-                if (bst.isEmpty()) {
-                    cout << "BST is empty.\n";
-                } else {
-                    cout << "Inorder (Sorted): "; bst.inorder();
-                    cout << "Preorder:         "; bst.preorder();
-                    cout << "Postorder:        "; bst.postorder();
-                }
+                cout << "Inorder:   "; bst.inorder();
+                cout << "Preorder:  "; bst.preorder();
+                cout << "Postorder: "; bst.postorder();
                 break;
             }
 
             case 7: {
                 cout << "Enter Broken Pole ID: ";
                 id = readInt();
-                if (!bst.search(id)) {
+                Streetlight* pole = inventory.search(id);
+                if (pole == NULL) {
                     cout << "Pole not found in records!\n";
                 } else if (queue.contains(id)) {
                     cout << "Pole is already in the repair queue!\n";
                 } else if (queue.isFull()) {
-                    cout << "Queue is full! Cannot add more broken lights.\n";
+                    cout << "Queue is full!\n";
                 } else {
-                    Streetlight* pole = inventory.search(id);
-                    if (pole != NULL) {
-                        cout << "Enter Fault Issue: ";
-                        issue = readString();
-                        pole->status = "Broken";
-                        queue.enqueue(id, issue);
-                        cout << "Pole #" << id << " added to repair queue.\n";
-                    }
+                    cout << "Enter Fault Issue: ";
+                    issue = readString();
+                    pole->status = "Broken";
+                    queue.enqueue(id, issue);
+                    cout << "Pole #" << id << " added to repair queue.\n";
                 }
                 break;
             }
@@ -167,7 +168,7 @@ int main() {
                     cout << "Repair stack is full! Undo a repair before continuing.\n";
                 } else {
                     int nextPole = queue.front();
-                    cout << "Repairing Front Pole #" << nextPole << "\n";
+                    cout << "Repairing Pole #" << nextPole << "\n";
                     cout << "Enter Technician Name: ";
                     tech = readString();
                     id = queue.dequeue();
@@ -183,15 +184,8 @@ int main() {
 
             case 9: {
                 queue.display();
-                if (!queue.isEmpty()) {
-                    cout << "Next to Repair (Queue Front): Pole #" << queue.front() << "\n";
-                    cout << "Last Waiting (Queue Rear)   : Pole #" << queue.getRear() << "\n";
-                }
                 cout << "\n";
                 stack.display();
-                if (!stack.isEmpty()) {
-                    cout << "Last Repaired (Stack Top)   : Pole #" << stack.peek() << "\n";
-                }
                 break;
             }
 
@@ -226,61 +220,11 @@ int main() {
             }
 
             case 12: {
-                cout << "--- System Status & Structure Sizes ---\n";
-                cout << "Inventory (Linked List) : " << inventory.count()
-                     << (inventory.isEmpty() ? " (Empty)" : " poles") << "\n";
-                cout << "BST Index               : " << bst.count()
-                     << (bst.isEmpty() ? " (Empty)" : " indexed IDs") << "\n";
-                cout << "Waiting Queue (FIFO)    : " << queue.size() << "/100"
-                     << " | Empty? " << (queue.isEmpty() ? "Yes" : "No")
-                     << " | Full? " << (queue.isFull() ? "Yes" : "No") << "\n";
-                cout << "Repairs Stack (LIFO)    : " << stack.size() << "/100"
-                     << " | Empty? " << (stack.isEmpty() ? "Yes" : "No")
-                     << " | Full? " << (stack.isFull() ? "Yes" : "No") << "\n";
-                break;
-            }
-
-            case 13: {
-                int neededBroken = (!bst.search(30) ? 1 : 0) + (!bst.search(70) ? 1 : 0);
-                if (queue.size() + neededBroken > 100) {
-                    cout << "Not enough space in queue to load sample broken poles!\n";
-                    break;
-                }
-
-                int addedPoles = 0;
-                int addedBroken = 0;
-
-                if (!bst.search(50)) {
-                    inventory.insert(50, "Tahrir Street", "Working");
-                    bst.insert(50);
-                    addedPoles++;
-                }
-                if (!bst.search(30)) {
-                    inventory.insert(30, "Nile Avenue", "Broken");
-                    bst.insert(30);
-                    queue.enqueue(30, "Dead Bulb");
-                    addedPoles++;
-                    addedBroken++;
-                }
-                if (!bst.search(70)) {
-                    inventory.insert(70, "Ramses Street", "Broken");
-                    bst.insert(70);
-                    queue.enqueue(70, "Wire Fault");
-                    addedPoles++;
-                    addedBroken++;
-                }
-                if (!bst.search(20)) {
-                    inventory.insert(20, "Dokki Road", "Working");
-                    bst.insert(20);
-                    addedPoles++;
-                }
-
-                if (addedPoles == 0) {
-                    cout << "Sample data is already loaded!\n";
-                } else {
-                    cout << "Sample data loaded (" << addedPoles << " poles added, "
-                         << addedBroken << " broken in queue).\n";
-                }
+                cout << "--- System Status ---\n";
+                cout << "Total Poles in Inventory : " << inventory.count() << "\n";
+                cout << "BST Indexed IDs          : " << bst.count() << "\n";
+                cout << "Waiting in Queue         : " << queue.size() << "/100\n";
+                cout << "Repairs in Stack         : " << stack.size() << "/100\n";
                 break;
             }
 

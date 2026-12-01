@@ -1,14 +1,16 @@
-13
 4
 6
 5
-20
+101
 3
-20
+101
 Zamalek Road
 7
-20
+101
 Broken Sensor
+7
+102
+Wire Fault
 9
 8
 Eng Ahmed
@@ -17,6 +19,6 @@ Eng Ahmed
 9
 11
 2
-30
+102
 12
 0

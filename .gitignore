@@ -1,35 +1,35 @@
-# Build outputs
-streetlight_app
-streetlight_app.exe
+# Compiled Binaries and Objects
+*.exe
 *.o
 *.obj
-*.out
-*.a
-*.so
 *.dll
+*.so
 *.dylib
 
-# IDE / editor
-# Ignore personal VS Code state, but keep the shared Run/Build config:
-.vscode/*
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/c_cpp_properties.json
-!.vscode/settings.json
+# Secrets, Environment & Credentials (Security Protection)
+.env
+.env.*
+*.pem
+*.key
+*.token
+*secret*
+*credential*
+*.pfx
+
+# IDE and Editor Cache
+.vscode/
 .idea/
-*.code-workspace
 *.swp
 *.swo
-*~
 
-# OS
-.DS_Store
+# OS Generated Files
 Thumbs.db
+ehthumbs.db
 Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
 
-# Temporary files
-*.tmp
+# Temporary and Log files
 *.log
-
-# C/C++ Runner output
-build/
+*.tmp
+*.bak

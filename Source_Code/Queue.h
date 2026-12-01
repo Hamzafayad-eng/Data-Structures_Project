@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string>
 
-// Circular Array-based Queue (Lab 3 style) for waiting broken lights (FIFO)
 class RepairQueue {
 private:
     int poleIDs[100];
@@ -42,7 +41,7 @@ public:
 
     void enqueue(int id, std::string issue) {
         if (isFull()) {
-            std::cout << "Queue Overflow! Repair queue is full.\n";
+            std::cout << "Queue is full!\n";
             return;
         }
         if (isEmpty()) {
@@ -58,7 +57,7 @@ public:
 
     int dequeue() {
         if (isEmpty()) {
-            std::cout << "Queue Underflow! Repair queue is empty.\n";
+            std::cout << "Queue is empty!\n";
             return -1;
         }
         int id = poleIDs[frontIndex];
@@ -77,13 +76,11 @@ public:
         return poleIDs[frontIndex];
     }
 
-    // Lab 3 getrear operation: inspect the newest waiting fault.
     int getRear() const {
         if (isEmpty()) return -1;
         return poleIDs[rearIndex];
     }
 
-    // Remove a deleted pole while preserving exact FIFO order
     void remove(int id) {
         int n = itemCount;
         for (int i = 0; i < n; i++) {
@@ -97,10 +94,10 @@ public:
 
     void display() const {
         if (isEmpty()) {
-            std::cout << "Queue is empty (No broken lights waiting).\n";
+            std::cout << "Queue is empty.\n";
             return;
         }
-        std::cout << "--- Waiting Lights Queue (FIFO | Size: " << size() << "/100) ---\n";
+        std::cout << "--- Waiting Lights (FIFO) ---\n";
         for (int i = 0; i < itemCount; i++) {
             int idx = (frontIndex + i) % 100;
             std::cout << "Pole #" << poleIDs[idx] << " | Issue: " << issues[idx] << "\n";

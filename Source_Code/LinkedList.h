@@ -4,7 +4,6 @@
 #include "Streetlight.h"
 #include <iostream>
 
-// Singly Linked List (Lab 5 style) for streetlight inventory records
 struct ListNode {
     Streetlight data;
     ListNode* next;
@@ -94,25 +93,21 @@ public:
 
     void display() const {
         if (head == NULL) {
-            std::cout << "Inventory Linked List is empty.\n";
+            std::cout << "Inventory is empty.\n";
             return;
         }
         std::cout << "--- Streetlight Inventory (" << count() << " poles) ---\n";
         ListNode* temp = head;
         while (temp != NULL) {
-            std::cout << "ID: " << temp->data.id
-                      << " | Street: " << temp->data.street
+            std::cout << "ID: " << temp->data.id 
+                      << " | Street: " << temp->data.street 
                       << " | Status: " << temp->data.status << "\n";
             temp = temp->next;
         }
     }
 
-    // Bubble Sort comparing adjacent nodes and swapping data (Lab 5 style)
     void sortByStreet() {
-        if (head == NULL) {
-            std::cout << "Inventory is empty. Nothing to sort.\n";
-            return;
-        }
+        if (head == NULL || head->next == NULL) return;
 
         bool swapped;
         do {
@@ -128,8 +123,7 @@ public:
                 curr = curr->next;
             }
         } while (swapped);
-
-        std::cout << "Inventory sorted alphabetically by street name.\n";
+        std::cout << "Inventory sorted by street name.\n";
         display();
     }
 };

@@ -4,7 +4,6 @@
 #include <iostream>
 #include <string>
 
-// Array-based Stack (Lab 2 style) for recent completed repairs (LIFO)
 class RepairStack {
 private:
     int poleIDs[100];
@@ -30,7 +29,7 @@ public:
 
     void push(int id, std::string tech) {
         if (isFull()) {
-            std::cout << "Stack Overflow! Repair history is full.\n";
+            std::cout << "Stack is full!\n";
             return;
         }
         topIndex++;
@@ -40,7 +39,7 @@ public:
 
     int pop() {
         if (isEmpty()) {
-            std::cout << "Stack Underflow! Repair history is empty.\n";
+            std::cout << "Stack is empty!\n";
             return -1;
         }
         int id = poleIDs[topIndex];
@@ -53,7 +52,6 @@ public:
         return poleIDs[topIndex];
     }
 
-    // Remove deleted pole records while keeping LIFO order
     void remove(int id) {
         int k = 0;
         for (int i = 0; i <= topIndex; i++) {
@@ -68,10 +66,10 @@ public:
 
     void display() const {
         if (isEmpty()) {
-            std::cout << "Stack is empty (No recent repairs).\n";
+            std::cout << "Stack is empty.\n";
             return;
         }
-        std::cout << "--- Recent Repairs Stack (LIFO | Size: " << size() << "/100) ---\n";
+        std::cout << "--- Recent Repairs (LIFO) ---\n";
         for (int i = topIndex; i >= 0; i--) {
             std::cout << "Pole #" << poleIDs[i] << " | Tech: " << techNames[i] << "\n";
         }
