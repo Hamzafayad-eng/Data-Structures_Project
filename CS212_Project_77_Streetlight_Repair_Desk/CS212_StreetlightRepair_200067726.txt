@@ -1,0 +1,14 @@
+Course: CS212 - Data Structures
+Project Title: Streetlight Repair Desk
+Registered Practical Section: CRN 7182
+Team ID / Number: 77
+Student Name: Yusuf Ahmed Muhammad Sayed
+Student University ID: 200067726
+Team Members:
+- Mohamed Ahmed Abdelkhalek Gohary - 200038102
+- Yusuf Ahmed Muhammad Sayed - 200067726
+- Bilal Mahmoud Fahmy Mahmoud - 200069114
+- Abdelrahman Salah Ibrahim Abdelwahab - 200070046
+- Abdul-Azim Ibrahim Abdul-Azim Ibrahim Jabr - 200073612
+- Hamza Abdelfattah Elazab Fayad - 200083256
+Project URL: https://github.com/Hamzafayad-eng/Data-Structures_Project/tree/arena/5c90fb5c-data-structures-project/CS212_Project_77_Streetlight_Repair_Desk
