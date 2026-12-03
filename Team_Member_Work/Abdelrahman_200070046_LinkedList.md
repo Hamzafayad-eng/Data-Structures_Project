@@ -1,4 +1,4 @@
-# Abdul-Azim Ibrahim Abdul-Azim Ibrahim Jabr — 200073612
+# Abdelrahman Salah Ibrahim Abdelwahab — 200070046
 
 ## الدور المطلوب منه بالظبط
 
@@ -68,6 +68,6 @@ Insert/Search/Delete/Count/Display هي **O(n)**. Bubble Sort هو **O(n²)** Av
 
 ## ملف التسليم الفردي
 
-[CS212_StreetlightRepair_200073612.txt](../CS212_Project_77_Streetlight_Repair_Desk/CS212_StreetlightRepair_200073612.txt)
+[CS212_StreetlightRepair_200070046.txt](../CS212_Project_77_Streetlight_Repair_Desk/CS212_StreetlightRepair_200070046.txt)
 
-يرفع Abdul-Azim الـTXT الخاص به فقط على eLearning.
+يرفع Abdelrahman الـTXT الخاص به فقط على eLearning.

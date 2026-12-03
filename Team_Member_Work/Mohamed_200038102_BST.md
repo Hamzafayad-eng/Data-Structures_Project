@@ -1,4 +1,4 @@
-# Abdelrahman Salah Ibrahim Abdelwahab — 200070046
+# Mohamed Ahmed Abdelkhalek Gohary — 200038102
 
 ## الدور المطلوب منه بالظبط
 
@@ -67,6 +67,6 @@ CS212_Project_77_Streetlight_Repair_Desk/Source_Code/BST.h
 
 ## ملف التسليم الفردي
 
-[CS212_StreetlightRepair_200070046.txt](../CS212_Project_77_Streetlight_Repair_Desk/CS212_StreetlightRepair_200070046.txt)
+[CS212_StreetlightRepair_200038102.txt](../CS212_Project_77_Streetlight_Repair_Desk/CS212_StreetlightRepair_200038102.txt)
 
-يرفع Abdelrahman ملف الـTXT الخاص به فقط على eLearning.
+يرفع Mohamed ملف الـTXT الخاص به فقط على eLearning.

@@ -1,4 +1,4 @@
-# Mohamed Ahmed Abdelkhalek Gohary — 200038102
+# Bilal Mahmoud Fahmy Mahmoud — 200069114
 
 ## الدور المطلوب منه بالظبط
 
@@ -75,8 +75,8 @@ topIndex = -1
 
 ## ملف التسليم الفردي
 
-يرفع Mohamed على eLearning ملفه فقط:
+يرفع Bilal على eLearning ملفه فقط:
 
-[CS212_StreetlightRepair_200038102.txt](../CS212_Project_77_Streetlight_Repair_Desk/CS212_StreetlightRepair_200038102.txt)
+[CS212_StreetlightRepair_200069114.txt](../CS212_Project_77_Streetlight_Repair_Desk/CS212_StreetlightRepair_200069114.txt)
 
 هذا الملف التعليمي و`Stack.h` لا يرفعان كملفات فردية إضافية؛ الكود موجود داخل رابط الفريق المكتوب في الـTXT.

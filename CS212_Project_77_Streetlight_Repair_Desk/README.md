@@ -8,11 +8,11 @@ A menu-driven C++11 program for streetlight inventory, broken-light reports, tec
 
 | Name | University ID | Responsibility |
 |---|---:|---|
-| Mohamed Ahmed Abdelkhalek Gohary | 200038102 | `Stack.h` |
+| Mohamed Ahmed Abdelkhalek Gohary | 200038102 | `BST.h` |
 | Yusuf Ahmed Muhammad Sayed | 200067726 | Testing |
-| Bilal Mahmoud Fahmy Mahmoud | 200069114 | `Queue.h` |
-| Abdelrahman Salah Ibrahim Abdelwahab | 200070046 | `BST.h` |
-| Abdul-Azim Ibrahim Abdul-Azim Ibrahim Jabr | 200073612 | `LinkedList.h` |
+| Bilal Mahmoud Fahmy Mahmoud | 200069114 | `Stack.h` |
+| Abdelrahman Salah Ibrahim Abdelwahab | 200070046 | `LinkedList.h` |
+| Abdul-Azim Ibrahim Abdul-Azim Ibrahim Jabr | 200073612 | `Queue.h` |
 | Hamza Abdelfattah Elazab Fayad | 200083256 | `main.cpp` and integration |
 
 ## Compile and Run
